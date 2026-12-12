@@ -1,0 +1,2324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Code Cube Institute of Technology Foundation — practical computer and technology courses."
+    />
+    <title>Code Cube Institute of Technology Foundation</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="c:\Users\DIPAYAN\Downloads\favicon_io\favicon.ico"
+    />
+    <style>
+      :root {
+        --navy: #101b3d;
+        --blue: #3157e8;
+        --cyan: #25c2d1;
+        --ink: #17213b;
+        --muted: #66718b;
+        --pale: #f4f7ff;
+        --white: #fff;
+        --line: #e5eaf5;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Inter,
+          Segoe UI,
+          Arial,
+          sans-serif;
+        color: var(--ink);
+        line-height: 1.6;
+        background: #fff;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .container {
+        width: min(1160px, 92%);
+        margin: auto;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-weight: 850;
+        color: var(--navy);
+        line-height: 1.1;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        display: grid;
+        place-items: center;
+        color: white;
+        font-weight: 900;
+        font-size: 20px;
+        box-shadow: 0 8px 20px #3157e833;
+      }
+      .brand small {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 1.3px;
+        color: var(--muted);
+        font-weight: 700;
+        margin-top: 5px;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #3f4a66;
+      }
+      nav a:hover {
+        color: var(--blue);
+      }
+      .nav-cta,
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 10px;
+        padding: 12px 18px;
+        background: var(--blue);
+        color: white;
+        font-weight: 750;
+        cursor: pointer;
+        box-shadow: 0 8px 20px #3157e82b;
+      }
+      .menu {
+        display: none;
+        background: none;
+        border: 0;
+        font-size: 25px;
+        color: var(--navy);
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 80% 20%, #2cc8d333, transparent 27%),
+          linear-gradient(120deg, #101b3d 0%, #172b68 55%, #244bd0 100%);
+        color: white;
+        padding: 88px 0 92px;
+      }
+      .hero:after {
+        content: "</>";
+        position: absolute;
+        right: 8%;
+        bottom: -90px;
+        font-size: 310px;
+        font-weight: 900;
+        color: #ffffff0b;
+        letter-spacing: -25px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 50px;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+      .eyebrow {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        padding: 7px 12px;
+        border: 1px solid #ffffff3b;
+        border-radius: 99px;
+        color: #bdeff4;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(38px, 5.2vw, 64px);
+        line-height: 1.08;
+        letter-spacing: -2px;
+        margin: 22px 0;
+      }
+      h1 span {
+        color: #56e0e2;
+      }
+      .hero p {
+        color: #d8e1ff;
+        max-width: 580px;
+        font-size: 17px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 13px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+      }
+      .btn.light {
+        background: white;
+        color: var(--navy);
+        box-shadow: none;
+      }
+      .btn.outline {
+        background: transparent;
+        border: 1px solid #ffffff75;
+        box-shadow: none;
+      }
+      .hero-card {
+        background: #ffffff12;
+        border: 1px solid #ffffff2d;
+        border-radius: 22px;
+        padding: 25px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 25px 60px #07102c55;
+      }
+      .code-window {
+        background: #0b1430;
+        border-radius: 15px;
+        padding: 20px;
+        font-family: Consolas, monospace;
+        color: #b8f5e9;
+        font-size: 14px;
+        min-height: 220px;
+      }
+      .code-window .dim {
+        color: #8290b6;
+      }
+      .code-window .yellow {
+        color: #ffe08a;
+      }
+      .code-window .pink {
+        color: #f8a7d4;
+      }
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .stat {
+        background: #ffffff12;
+        border-radius: 12px;
+        padding: 12px;
+        text-align: center;
+      }
+      .stat strong {
+        display: block;
+        font-size: 22px;
+      }
+      .stat small {
+        color: #cbd6f7;
+        font-size: 11px;
+      }
+      section {
+        padding: 78px 0;
+      }
+      .section-head {
+        text-align: center;
+        max-width: 690px;
+        margin: 0 auto 38px;
+      }
+      .kicker {
+        color: var(--blue);
+        font-weight: 850;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .section-head h2 {
+        font-size: clamp(28px, 3.5vw, 42px);
+        line-height: 1.15;
+        margin: 10px 0;
+        color: var(--navy);
+        letter-spacing: -1px;
+      }
+      .section-head p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+      }
+      .about-art {
+        background: linear-gradient(135deg, #e8edff, #d9fbfb);
+        border-radius: 24px;
+        min-height: 330px;
+        display: grid;
+        place-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .cube {
+        width: 170px;
+        height: 170px;
+        display: grid;
+        place-items: center;
+        border-radius: 35px;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        color: #fff;
+        font-size: 48px;
+        font-weight: 900;
+        box-shadow: 0 25px 50px #3157e855;
+        transform: rotate(-8deg);
+      }
+      .float-tag {
+        position: absolute;
+        background: white;
+        padding: 12px 16px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px #15285a18;
+        font-weight: 800;
+        color: var(--navy);
+      }
+      .tag1 {
+        top: 35px;
+        left: 25px;
+      }
+      .tag2 {
+        right: 20px;
+        bottom: 35px;
+      }
+      .about-copy h2 {
+        font-size: 36px;
+        line-height: 1.15;
+        color: var(--navy);
+        margin: 10px 0 18px;
+      }
+      .about-copy p {
+        color: var(--muted);
+      }
+      .checks {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 22px 0;
+      }
+      .checks span {
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .checks span:before {
+        content: "✓";
+        color: #12a78b;
+        font-weight: 900;
+        margin-right: 8px;
+      }
+      .soft {
+        background: var(--pale);
+      }
+      .course-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .course {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        padding: 23px;
+        transition: 0.25s;
+        box-shadow: 0 8px 25px #172b6808;
+      }
+      .course:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 35px #172b6815;
+      }
+      .course-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+        background: #edf1ff;
+        color: var(--blue);
+        display: grid;
+        place-items: center;
+        font-size: 23px;
+        margin-bottom: 17px;
+      }
+      .course h3 {
+        margin: 0 0 8px;
+        color: var(--navy);
+        font-size: 18px;
+      }
+      .course p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0 0 16px;
+      }
+      .course a {
+        color: var(--blue);
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+      }
+      .feature {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: white;
+      }
+      .feature b {
+        display: block;
+        color: var(--navy);
+        margin: 9px 0 4px;
+      }
+      .feature p {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .portal-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+      .panel {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 12px 30px #172b680a;
+      }
+      .panel h3 {
+        margin: 0 0 8px;
+        color: var(--navy);
+        font-size: 23px;
+      }
+      .panel > p {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 0;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 800;
+        color: #48536d;
+        margin: 13px 0 6px;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px 13px;
+        border: 1px solid #dce3f1;
+        border-radius: 9px;
+        font: inherit;
+        color: var(--ink);
+        background: #fbfcff;
+        outline: none;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px #3157e817;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .form-note {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 12px;
+      }
+      .result {
+        margin-top: 13px;
+        padding: 12px;
+        border-radius: 9px;
+        font-size: 13px;
+        display: none;
+      }
+      .result.info {
+        display: block;
+        background: #fff7e5;
+        color: #805400;
+      }
+      .result.success {
+        display: block;
+        background: #e8fbf4;
+        color: #08734e;
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 30px;
+      }
+      .contact-info {
+        background: var(--navy);
+        color: white;
+        border-radius: 20px;
+        padding: 30px;
+      }
+      .contact-info h3 {
+        font-size: 25px;
+        margin: 0 0 12px;
+      }
+      .contact-info p {
+        color: #cbd6f7;
+      }
+      .contact-item {
+        padding: 14px 0;
+        border-bottom: 1px solid #ffffff20;
+      }
+      .contact-item small {
+        display: block;
+        color: #aebbe2;
+        margin-bottom: 3px;
+      }
+      .contact-form {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 28px;
+      }
+      footer {
+        background: #0c1531;
+        color: #cbd4ef;
+        padding: 30px 0;
+      }
+      .footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      .footer-brand {
+        font-weight: 850;
+        color: white;
+      }
+      .disclaimer {
+        font-size: 11px;
+        color: #8f9abb;
+        margin-top: 12px;
+      }
+
+      .course-cover {
+        width: calc(100% + 44px);
+        height: 168px;
+        object-fit: cover;
+        display: block;
+        margin: -22px -22px 18px;
+        border-radius: 17px 17px 0 0;
+      }
+      .course-detail {
+        overflow: hidden;
+      }
+      .founder-section {
+        background: linear-gradient(125deg, #101b3d, #1d347d 65%, #2456c9);
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .founder-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .founder-photo-wrap {
+        max-width: 360px;
+        margin: auto;
+        width: 100%;
+        aspect-ratio: 4/5;
+        border: 1px solid #ffffff38;
+        border-radius: 24px;
+        padding: 12px;
+        background: #ffffff12;
+        box-shadow: 0 25px 55px #07102c55;
+      }
+      .founder-photo-placeholder {
+        height: 100%;
+        border-radius: 17px;
+        background: linear-gradient(145deg, #dce8ff, #8fe5e7);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #15285a;
+        text-align: center;
+        overflow: hidden;
+      }
+      .founder-photo-placeholder .initials {
+        font-size: 76px;
+        font-weight: 950;
+        letter-spacing: -5px;
+      }
+      .founder-photo-placeholder small {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .founder-copy .kicker {
+        color: #74e5e6;
+      }
+      .founder-copy h2 {
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.12;
+        margin: 10px 0 18px;
+        color: #fff;
+      }
+      .founder-copy p {
+        color: #d5e0ff;
+      }
+      .founder-role {
+        display: inline-flex;
+        padding: 7px 12px;
+        border: 1px solid #ffffff40;
+        border-radius: 99px;
+        color: #b8f3f1;
+        font-size: 12px;
+        font-weight: 800;
+        margin: 0 7px 10px 0;
+      }
+      .founder-quote {
+        font-size: 18px;
+        font-weight: 750;
+        line-height: 1.55;
+        color: #fff;
+        border-left: 3px solid #5be0e1;
+        padding-left: 18px;
+        margin: 22px 0;
+      }
+      .founder-note {
+        font-size: 11px;
+        color: #b9c8f2;
+        margin-top: 12px;
+      }
+      @media (max-width: 700px) {
+        .founder-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .founder-photo-wrap {
+          max-width: 280px;
+        }
+        .course-cover {
+          height: 190px;
+        }
+      }
+
+      .course-detail {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        padding: 22px;
+        box-shadow: 0 8px 25px #172b6808;
+      }
+      .course-detail h3 {
+        margin: 0 0 6px;
+        color: var(--navy);
+      }
+      .course-meta {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+      .pill {
+        font-size: 11px;
+        font-weight: 800;
+        background: #edf1ff;
+        color: var(--blue);
+        padding: 5px 9px;
+        border-radius: 99px;
+      }
+      .course-detail details {
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+        margin-top: 12px;
+      }
+      .course-detail summary {
+        cursor: pointer;
+        color: var(--blue);
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .course-detail ul {
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .gallery-tools {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 0 auto 25px;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+      }
+      .gallery-item {
+        position: relative;
+        border-radius: 15px;
+        overflow: hidden;
+        background: #e9eefb;
+        min-height: 190px;
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+        display: block;
+      }
+      .gallery-item .gallery-caption {
+        padding: 10px 12px;
+        background: #fff;
+        font-size: 13px;
+        font-weight: 750;
+      }
+      .gallery-item button {
+        position: absolute;
+        right: 9px;
+        top: 9px;
+        background: #101b3ddd;
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        padding: 7px 10px;
+        cursor: pointer;
+      }
+      .upload-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px 17px;
+        font-weight: 750;
+        cursor: pointer;
+      }
+      .upload-label input {
+        display: none;
+      }
+      .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .review {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px;
+      }
+      .stars {
+        color: #f2a900;
+        letter-spacing: 2px;
+        font-size: 17px;
+      }
+      .review p {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .review strong {
+        color: var(--navy);
+      }
+      .review small {
+        display: block;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .fee-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+      .fee-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 25px;
+      }
+      .fee-card h3 {
+        margin-top: 0;
+        color: var(--navy);
+      }
+      .fee-amount {
+        font-size: 28px;
+        font-weight: 900;
+        color: var(--blue);
+      }
+      .receipt {
+        display: none;
+        margin-top: 20px;
+        border: 1px dashed #9aa8c8;
+        border-radius: 12px;
+        padding: 20px;
+        background: #fbfcff;
+      }
+      .receipt.show {
+        display: block;
+      }
+      .receipt h3 {
+        text-align: center;
+      }
+      .receipt table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .receipt td {
+        padding: 7px 3px;
+        border-bottom: 1px solid var(--line);
+      }
+      .receipt td:last-child {
+        text-align: right;
+        font-weight: 750;
+      }
+      .receipt-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+        flex-wrap: wrap;
+      }
+      .muted-note {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 12px;
+      }
+      @media (max-width: 700px) {
+        .gallery-grid,
+        .reviews-grid,
+        .fee-grid {
+          grid-template-columns: 1fr;
+        }
+        .gallery-item img {
+          height: 210px;
+        }
+      }
+
+      .credential-strip {
+        overflow: hidden;
+        background: linear-gradient(90deg, #101b3d, #203f9b, #087f91);
+        color: #fff;
+        border-bottom: 1px solid #ffffff24;
+        white-space: nowrap;
+      }
+      .credential-track {
+        display: flex;
+        width: max-content;
+        animation: credentialMarquee 30s linear infinite;
+      }
+      .credential-group {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        padding: 10px 24px;
+        font-size: 11px;
+        font-weight: 850;
+        letter-spacing: 1.15px;
+        text-transform: uppercase;
+      }
+      .credential-group i {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #5de4e4;
+        box-shadow: 0 0 10px #5de4e4;
+        flex: 0 0 auto;
+      }
+      .credential-strip:hover .credential-track {
+        animation-play-state: paused;
+      }
+      @keyframes credentialMarquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .footer-main {
+        padding: 48px 0 26px;
+        background: radial-gradient(
+          ellipse at 50% 0%,
+          #2446a6 0%,
+          #111d43 55%,
+          #0c1531 100%
+        );
+        text-align: center;
+        overflow: hidden;
+      }
+      .footer-wordmark {
+        font-size: clamp(30px, 6.5vw, 66px);
+        font-weight: 950;
+        line-height: 1.02;
+        letter-spacing: -2.5px;
+        color: #fff;
+        text-transform: uppercase;
+        text-shadow: 0 8px 30px #0005;
+      }
+      .footer-wordmark span {
+        background: linear-gradient(90deg, #fff, #75e7e7, #a9baff, #fff);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: footerShimmer 7s linear infinite;
+      }
+      @keyframes footerShimmer {
+        to {
+          background-position: 200% center;
+        }
+      }
+      .footer-subtitle {
+        margin: 12px 0 22px;
+        color: #b9c8f2;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 22px;
+        flex-wrap: wrap;
+        color: #d6def7;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .footer-links a:hover {
+        color: #61e1e3;
+      }
+      .footer-bottom {
+        border-top: 1px solid #ffffff20;
+        margin-top: 28px;
+        padding-top: 18px;
+        color: #aebbe0;
+        font-size: 12px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .credential-track,
+        .footer-wordmark span {
+          animation: none !important;
+        }
+        .credential-track {
+          width: 100%;
+          justify-content: center;
+        }
+        .credential-group[aria-hidden="true"] {
+          display: none;
+        }
+      }
+
+      /* Subtle motion polish */
+      html {
+        scroll-behavior: smooth;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes floatSoft {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-8deg);
+        }
+        50% {
+          transform: translateY(-11px) rotate(-5deg);
+        }
+      }
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 #56e0e233;
+        }
+        50% {
+          box-shadow: 0 0 0 12px #56e0e200;
+        }
+      }
+      @keyframes codeBlink {
+        50% {
+          opacity: 0.35;
+        }
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: 0% 50%;
+        }
+        100% {
+          background-position: 200% 50%;
+        }
+      }
+      .hero .eyebrow {
+        animation: fadeUp 0.7s both;
+      }
+      .hero h1 {
+        animation: fadeUp 0.8s 0.08s both;
+      }
+      .hero p {
+        animation: fadeUp 0.8s 0.16s both;
+      }
+      .hero-actions {
+        animation: fadeUp 0.8s 0.24s both;
+      }
+      .hero-card {
+        animation: fadeUp 0.9s 0.18s both;
+      }
+      .cube {
+        animation: floatSoft 5s ease-in-out infinite;
+      }
+      .logo {
+        animation: pulseGlow 3s ease-in-out infinite;
+      }
+      .code-window .dim:last-child {
+        animation: codeBlink 1.8s ease-in-out infinite;
+      }
+      .btn {
+        transition:
+          transform 0.22s ease,
+          box-shadow 0.22s ease,
+          background 0.22s ease;
+      }
+      .btn:hover,
+      .nav-cta:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 13px 28px #3157e844;
+      }
+      .btn:active {
+        transform: translateY(0) scale(0.98);
+      }
+      .course,
+      .course-detail,
+      .feature,
+      .review,
+      .panel,
+      .fee-card {
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .course:hover,
+      .course-detail:hover,
+      .feature:hover,
+      .review:hover,
+      .panel:hover,
+      .fee-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 38px #172b6818;
+        border-color: #cbd6ff;
+      }
+      .course-icon {
+        transition:
+          transform 0.25s ease,
+          background 0.25s ease;
+      }
+      .course:hover .course-icon,
+      .feature:hover .course-icon {
+        transform: rotate(-7deg) scale(1.08);
+        background: #e2e9ff;
+      }
+      nav a {
+        position: relative;
+      }
+      nav a:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -7px;
+        width: 0;
+        height: 2px;
+        background: var(--cyan);
+        transition: width 0.22s ease;
+      }
+      nav a:hover:after {
+        width: 100%;
+      }
+      .gallery-item img {
+        transition:
+          transform 0.5s ease,
+          filter 0.5s ease;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.055);
+        filter: saturate(1.12);
+      }
+      .gallery-item {
+        transition:
+          box-shadow 0.25s ease,
+          transform 0.25s ease;
+      }
+      .gallery-item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 30px #172b6820;
+      }
+      .stars {
+        display: inline-block;
+        transition: transform 0.25s ease;
+      }
+      .review:hover .stars {
+        transform: scale(1.12);
+        transform-origin: left center;
+      }
+      .section-head .kicker {
+        display: inline-block;
+        animation: fadeUp 0.6s both;
+      }
+      .section-head h2 {
+        animation: fadeUp 0.7s 0.06s both;
+      }
+      .section-head p {
+        animation: fadeUp 0.7s 0.12s both;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.65s ease,
+          transform 0.65s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        nav {
+          gap: 12px;
+          font-size: 12px;
+        }
+        .hero-grid {
+          gap: 25px;
+        }
+        .course-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .features {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 700px) {
+        .nav {
+          height: 68px;
+        }
+        .menu {
+          display: block;
+        }
+        nav {
+          display: none;
+          position: absolute;
+          top: 68px;
+          left: 0;
+          right: 0;
+          background: white;
+          padding: 18px 5%;
+          border-bottom: 1px solid var(--line);
+          flex-direction: column;
+          align-items: stretch;
+        }
+        nav.open {
+          display: flex;
+        }
+        .nav-cta {
+          display: none;
+        }
+        .hero {
+          padding: 65px 0;
+        }
+        .hero-grid,
+        .about-grid,
+        .portal-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-card {
+          max-width: 520px;
+        }
+        .hero:after {
+          font-size: 180px;
+        }
+        .course-grid {
+          grid-template-columns: 1fr;
+        }
+        .features {
+          grid-template-columns: 1fr 1fr;
+        }
+        .about-art {
+          min-height: 260px;
+        }
+        .checks {
+          grid-template-columns: 1fr 1fr;
+        }
+        section {
+          padding: 60px 0;
+        }
+      }
+      @media (max-width: 420px) {
+        .features {
+          grid-template-columns: 1fr;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .hero-actions .btn {
+          width: 100%;
+        }
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 92px;
+      }
+      body {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+      /* Clear, consistent call-to-action styling */
+      a.apply-btn,
+      .apply-btn,
+      a[href*="admission"].btn,
+      a[href="#admission"].btn,
+      a[href="#admission"],
+      button.apply-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 48px;
+        padding: 13px 25px;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #2563eb 0%, #6d45dc 100%);
+        color: #fff !important;
+        font: 800 15px/1.1 inherit;
+        letter-spacing: 0.15px;
+        text-decoration: none !important;
+        white-space: nowrap;
+        cursor: pointer;
+        box-shadow: 0 9px 22px rgba(37, 99, 235, 0.24);
+        transition:
+          transform 0.22s ease,
+          box-shadow 0.22s ease,
+          filter 0.22s ease;
+        vertical-align: middle;
+      }
+      a.apply-btn:hover,
+      .apply-btn:hover,
+      a[href*="admission"].btn:hover,
+      a[href="#admission"].btn:hover,
+      a[href="#admission"]:hover,
+      button.apply-btn:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.07);
+        box-shadow: 0 14px 28px rgba(37, 99, 235, 0.32);
+      }
+      a.apply-btn:focus-visible,
+      .apply-btn:focus-visible,
+      a[href="#admission"]:focus-visible,
+      button.apply-btn:focus-visible {
+        outline: 3px solid #93c5fd;
+        outline-offset: 4px;
+      }
+      a.apply-btn:active,
+      .apply-btn:active,
+      a[href="#admission"]:active {
+        transform: translateY(-1px);
+      }
+      @media (max-width: 600px) {
+        a.apply-btn,
+        .apply-btn,
+        a[href="#admission"] {
+          min-height: 46px;
+          padding: 12px 20px;
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="credential-strip" aria-label="Institute credentials">
+      <div class="credential-track">
+        <div class="credential-group">
+          <span
+            >✦ Registered under Ministry of Corporate Affairs Govt. of
+            India</span
+          >
+          <i></i><span>✦ ISO Certified</span> <i></i
+          ><span>✦ MSME Registered</span><i></i>
+        </div>
+        <div class="credential-group" aria-hidden="true">
+          <span
+            >✦ Registered under Ministry of Corporate Affairs Govt. of
+            India</span
+          >
+          <i></i><span>✦ ISO Certified</span> <i></i
+          ><span>✦ MSME Registered</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <div class="container nav">
+        <a class="brand" href="#home"
+          ><span class="logo">CC</span
+          ><span
+            >CODE CUBE<small>INSTITUTE OF TECHNOLOGY FOUNDATION</small></span
+          ></a
+        >
+        <button
+          class="menu"
+          aria-label="Open navigation"
+          onclick="document.querySelector('nav').classList.toggle('open')"
+        >
+          ☰
+        </button>
+        <nav>
+          <a href="#home">Home</a><a href="#about">About</a
+          ><a href="#founder">Founder</a><a href="#courses">Courses</a
+          ><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a
+          ><a href="#fees">Fees</a><a href="#admission">Admission</a
+          ><a href="#verify">Verify Certificate</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <a class="nav-cta" href="#admission">Apply Now ↗</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">✦ Learn today. Build tomorrow.</span>
+            <h1>Build your future in <span>technology.</span></h1>
+            <p>
+              Learn practical digital and IT skills with Code Cube Institute of
+              Technology Foundation. Explore technology, develop real-world
+              abilities and take your next step with confidence.
+            </p>
+            <div class="hero-actions">
+              <a class="btn light" href="#courses">Explore Courses →</a
+              ><a class="btn outline" href="#admission">Start Your Admission</a>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="code-window">
+              <div class="dim">// your future starts here</div>
+              <br /><span class="pink">const</span> future = {<br />&nbsp;&nbsp;skills:
+              <span class="yellow">"technology"</span
+              >,<br />&nbsp;&nbsp;mindset:
+              <span class="yellow">"keep learning"</span
+              >,<br />&nbsp;&nbsp;success: <span class="yellow">"build it"</span
+              ><br />};<br /><br /><span class="dim"
+                >// Code. Create. Grow.</span
+              ><br /><span style="color: #56e0e2">StartLearning</span>(future);
+            </div>
+            <div class="stat-row">
+              <div class="stat"><strong>01</strong><small>Learn</small></div>
+              <div class="stat"><strong>02</strong><small>Practice</small></div>
+              <div class="stat"><strong>03</strong><small>Grow</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container about-grid">
+          <div class="about-art">
+            <span class="float-tag tag1">Think digitally</span>
+            <div class="cube">CC</div>
+            <span class="float-tag tag2">Create the future</span>
+          </div>
+          <div class="about-copy">
+            <span class="kicker">About our institute</span>
+            <h2>Technology education with a practical approach.</h2>
+            <p>
+              Code Cube Institute of Technology Foundation aims to make computer
+              education accessible and career-focused. Our learning approach
+              combines clear instruction, hands-on practice and project-based
+              activities to help learners build useful skills.
+            </p>
+            <div class="checks">
+              <span>Practical learning</span><span>Career-oriented skills</span
+              ><span>Supportive guidance</span
+              ><span>Technology-focused courses</span>
+            </div>
+            <a class="btn" href="#contact">Talk to our team</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="founder-section" id="founder">
+        <div class="container founder-grid">
+          <div class="founder-photo-wrap">
+            <div
+              class="founder-photo-placeholder"
+              role="img"
+              aria-label="c:\Users\DIPAYAN\Downloads\1643048822595.jpeg"
+            >
+              <!-- <div class="initials">DP</div>
+              <small>Founder & Instructor</small> -->
+              <img src="c:\Users\DIPAYAN\Downloads\1643048822595.jpeg" alt="" />
+            </div>
+          </div>
+          <div class="founder-copy">
+            <span class="kicker">Meet the founder</span>
+            <h2>Learn from experience. Build with confidence.</h2>
+            <div>
+              <span class="founder-role">Founder</span>
+              <span class="founder-role">Software Developer</span>
+              <span class="founder-role">Instructor</span>
+            </div>
+            <p>
+              I am Dipayan Paul, and I bring 5 years of experience in website
+              development and teaching. I believe technology becomes powerful
+              when knowledge is put into practice. My goal is to help students
+              understand concepts clearly, gain hands-on experience and develop
+              the confidence to create something of their own.
+            </p>
+            <div class="founder-quote">
+              “Your background does not define your future. Your curiosity,
+              consistency and willingness to learn can create opportunities you
+              have not imagined yet. Keep learning, keep building, and never
+              stop believing in your potential.”
+            </div>
+            <p>
+              At Code Cube Institute of Technology Foundation, I want every
+              learner to move beyond simply using technology and start creating
+              with it.
+            </p>
+            <!-- <p class="founder-note">
+              Founder portrait placeholder: your photo has not been supplied
+              yet. Upload a clear portrait and it can replace this panel.
+            </p> -->
+          </div>
+        </div>
+      </section>
+
+      <section class="soft" id="courses">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Courses & curriculum</span>
+            <h2>Explore each course before you enrol.</h2>
+            <p>
+              Review indicative durations and topics. Final syllabus, class
+              schedule and fees should be confirmed with the institute before
+              admission.
+            </p>
+          </div>
+          <div class="course-grid">
+            <article class="course-detail">
+              <img
+                class="course-cover"
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85"
+                alt="Students learning computer applications"
+                loading="lazy"
+              />
+              <h3>Diploma in Information Technology</h3>
+              <div class="course-meta">
+                <span class="pill">12 months*</span
+                ><span class="pill">Foundation to intermediate</span>
+              </div>
+              <p>Build a strong foundation in computer applications and IT.</p>
+              <details>
+                <summary>View curriculum</summary>
+                <ul>
+                  <li>Computer fundamentals and operating systems</li>
+                  <li>Windows, file management and internet</li>
+                  <li>MS Word, Excel and PowerPoint</li>
+                  <li>Digital communication and online safety</li>
+                  <li>Practical assignments and project work</li>
+                </ul>
+              </details>
+            </article>
+            <article class="course-detail">
+              <img
+                class="course-cover"
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85"
+                alt="Web developer workspace with code on screen"
+                loading="lazy"
+              />
+              <h3>Diploma in Web Development</h3>
+              <div class="course-meta">
+                <span class="pill">12 months*</span
+                ><span class="pill">Beginner friendly</span>
+              </div>
+              <p>Learn to design, build and publish responsive websites.</p>
+              <details>
+                <summary>View curriculum</summary>
+                <ul>
+                  <li>HTML5 and semantic web structure</li>
+                  <li>CSS3, responsive design and layouts</li>
+                  <li>JavaScript fundamentals and DOM</li>
+                  <li>Website deployment and domain basics</li>
+                  <li>Portfolio website project</li>
+                </ul>
+              </details>
+            </article>
+            <article class="course-detail">
+              <img
+                class="course-cover"
+                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=85"
+                alt="Cybersecurity technology visual"
+                loading="lazy"
+              />
+              <h3>Diploma in Cybersecurity</h3>
+              <div class="course-meta">
+                <span class="pill">12 months*</span
+                ><span class="pill">Security fundamentals</span>
+              </div>
+              <p>
+                Understand cyber threats, safe practices and defensive concepts.
+              </p>
+              <details>
+                <summary>View curriculum</summary>
+                <ul>
+                  <li>Computer networks and security basics</li>
+                  <li>Cyber threats, scams and social engineering</li>
+                  <li>Operating system and account security</li>
+                  <li>Privacy, backups and incident awareness</li>
+                  <li>Ethical and legal responsibilities</li>
+                </ul>
+              </details>
+            </article>
+            <article class="course-detail">
+              <img
+                class="course-cover"
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85"
+                alt="Modern software development hardware"
+                loading="lazy"
+              />
+              <h3>MERN Stack Development</h3>
+              <div class="course-meta">
+                <span class="pill">18 months*</span
+                ><span class="pill">Advance</span>
+              </div>
+              <p>Explore full-stack application development.</p>
+              <details>
+                <summary>View curriculum</summary>
+                <ul>
+                  <li>JavaScript and modern ES features</li>
+                  <li>React components, hooks and routing</li>
+                  <li>Node.js and Express APIs</li>
+                  <li>MongoDB and database operations</li>
+                  <li>Full-stack project and deployment</li>
+                </ul>
+              </details>
+            </article>
+            <article class="course-detail">
+              <img
+                class="course-cover"
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85"
+                alt="Computer learning and digital skills"
+                loading="lazy"
+              />
+              <h3>Certificate in Information Technology</h3>
+              <div class="course-meta">
+                <span class="pill">6 months*</span
+                ><span class="pill">Computer basics</span>
+              </div>
+              <p>Develop confidence with everyday computer tools.</p>
+              <details>
+                <summary>View curriculum</summary>
+                <ul>
+                  <li>Computer basics and typing practice</li>
+                  <li>Operating system and file management</li>
+                  <li>Word processing and spreadsheets</li>
+                  <li>Presentations, email and internet</li>
+                  <li>Practical assessment</li>
+                </ul>
+              </details>
+            </article>
+            <article
+              class="course-detail"
+              style="background: #101b3d; color: white"
+            >
+              <h3 style="color: white">Need a personalised study plan?</h3>
+              <p style="color: #cbd6f7">
+                Ask our team about eligibility, class timings, course duration
+                and the latest syllabus.
+              </p>
+              <a class="btn" href="#contact">Talk to our team →</a>
+            </article>
+          </div>
+          <!-- <p class="muted-note">
+            *Durations shown are suggested website placeholders, not confirmed
+            institute commitments. Update them to the institute's approved
+            course durations before publishing.
+          </p> -->
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">The learning experience</span>
+            <h2>A strong start for your digital journey.</h2>
+            <p>
+              Build knowledge step by step through structured learning and
+              practical activities.
+            </p>
+          </div>
+          <div class="features">
+            <div class="feature">
+              <div class="course-icon">⌨</div>
+              <b>Hands-on practice</b>
+              <p>Strengthen concepts by working through practical exercises.</p>
+            </div>
+            <div class="feature">
+              <div class="course-icon">◎</div>
+              <b>Guided learning</b>
+              <p>Get direction as you develop new computer skills.</p>
+            </div>
+            <div class="feature">
+              <div class="course-icon">▱</div>
+              <b>Project mindset</b>
+              <p>Apply what you learn to useful tasks and projects.</p>
+            </div>
+            <div class="feature">
+              <div class="course-icon">↗</div>
+              <b>Keep progressing</b>
+              <p>Continue building skills for further study and work.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Institute gallery</span>
+            <h2>A glimpse of life at Code Cube.</h2>
+            <p>
+              Share classroom activities, workshops, events, student projects
+              and institute facilities.
+            </p>
+          </div>
+          <div class="gallery-tools">
+            <label class="upload-label"
+              >＋ Add institute photos<input
+                type="file"
+                id="galleryUpload"
+                accept="image/*"
+                multiple
+            /></label>
+          </div>
+          <div class="gallery-grid" id="galleryGrid">
+            <div class="gallery-item">
+              <img
+                src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80"
+                alt="Students learning together"
+              />
+              <div class="gallery-caption">Learning together</div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
+                alt="Computer learning"
+              />
+              <div class="gallery-caption">Digital learning</div>
+            </div>
+            <div class="gallery-item">
+              <img
+                src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80"
+                alt="Team collaboration"
+              />
+              <div class="gallery-caption">Collaboration & projects</div>
+            </div>
+          </div>
+          <p class="muted-note">
+            Uploaded photos are saved only in this browser on this device. To
+            publish photos for all visitors, connect this gallery to an admin
+            dashboard and online image storage.
+          </p>
+        </div>
+      </section>
+
+      <section class="soft" id="reviews">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Student reviews</span>
+            <h2>Student voices matter.</h2>
+            <p>
+              Replace these sample cards with genuine, permission-approved
+              student feedback.
+            </p>
+          </div>
+          <div class="reviews-grid">
+            <article class="review">
+              <div class="stars">★★★★★</div>
+              <p>
+                “The practical sessions helped me understand computer concepts
+                step by step.”
+              </p>
+              <strong>Student review</strong
+              ><small>Manash Mondal — MERN Stack Development</small>
+            </article>
+            <article class="review">
+              <div class="stars">★★★★★</div>
+              <p>
+                “I enjoyed learning web development and practising what I
+                learned in class.”
+              </p>
+              <strong>Student review</strong
+              ><small>Priyanka Biswas — MERN Stack Development</small>
+            </article>
+            <article class="review">
+              <div class="stars">★★★★★</div>
+              <p>
+                “The course gave me more confidence using digital tools and
+                applications.”
+              </p>
+              <strong>Student review</strong
+              ><small>Rohan Aktar Molla — MERN Stack Development</small>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="fees">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Online fee payment</span>
+            <h2>Fee payment & student receipts.</h2>
+            <p>
+              Prepare a fee payment request and view a printable receipt layout.
+              Live payment processing requires a payment gateway and secure
+              server integration.
+            </p>
+          </div>
+          <div class="fee-grid">
+            <div class="fee-card">
+              <h3>Pay course fees</h3>
+              <form id="feeForm">
+                <label for="feeStudent">Student full name *</label
+                ><input
+                  id="feeStudent"
+                  required
+                  placeholder="Name as per admission record"
+                />
+                <label for="feeReg">Admission / registration number *</label
+                ><input
+                  id="feeReg"
+                  required
+                  placeholder="Your registration number"
+                />
+                <label for="feeCourse">Course *</label
+                ><select id="feeCourse" required>
+                  <option value="">Select course</option>
+                  <option>Diploma in Information Technology</option>
+                  <option>Diploma in Web Development</option>
+                  <option>Diploma in Cybersecurity</option>
+                  <option>MERN Stack Development</option>
+                  <option>Certificate in Information Technology</option>
+                </select>
+                <label for="feeAmount">Amount (INR) *</label
+                ><input
+                  id="feeAmount"
+                  type="number"
+                  min="1"
+                  step="1"
+                  required
+                  placeholder="Enter amount"
+                />
+                <label for="feeType">Payment type</label
+                ><select id="feeType">
+                  <option>Course fee instalment</option>
+                  <option>Admission fee</option>
+                  <option>Examination fee</option>
+                  <option>Other fee</option>
+                </select>
+                <button
+                  class="btn"
+                  type="submit"
+                  style="width: 100%; margin-top: 17px"
+                >
+                  Continue to payment setup →
+                </button>
+                <div class="result info" id="feeNotice" style="display: none">
+                  Payment gateway is not connected yet. This form does not
+                  collect money or confirm payment.
+                </div>
+              </form>
+            </div>
+            <div class="fee-card">
+              <h3>Receipt lookup / preview</h3>
+              <p>
+                After a real payment gateway is integrated, the server should
+                issue a receipt using its verified payment transaction ID.
+              </p>
+              <label for="receiptStudent">Student name</label
+              ><input id="receiptStudent" placeholder="Student name" />
+              <label for="receiptReg">Registration number</label
+              ><input id="receiptReg" placeholder="Registration number" />
+              <label for="receiptCourse">Course</label
+              ><input id="receiptCourse" placeholder="Course name" />
+              <label for="receiptAmount">Amount paid (INR)</label
+              ><input
+                id="receiptAmount"
+                type="number"
+                min="1"
+                placeholder="Amount"
+              />
+              <label for="receiptTxn">Verified transaction / reference ID</label
+              ><input
+                id="receiptTxn"
+                placeholder="Enter reference ID only after payment"
+              />
+              <button
+                class="btn"
+                id="makeReceipt"
+                type="button"
+                style="width: 100%; margin-top: 17px"
+              >
+                Preview printable receipt
+              </button>
+              <div class="receipt" id="receipt">
+                <h3>CODE CUBE INSTITUTE OF TECHNOLOGY FOUNDATION</h3>
+                <p style="text-align: center; font-size: 12px">
+                  FEE RECEIPT — UNVERIFIED PREVIEW
+                </p>
+                <table>
+                  <tr>
+                    <td>Receipt date</td>
+                    <td id="rDate"></td>
+                  </tr>
+                  <tr>
+                    <td>Student</td>
+                    <td id="rStudent"></td>
+                  </tr>
+                  <tr>
+                    <td>Registration No.</td>
+                    <td id="rReg"></td>
+                  </tr>
+                  <tr>
+                    <td>Course</td>
+                    <td id="rCourse"></td>
+                  </tr>
+                  <tr>
+                    <td>Amount entered</td>
+                    <td id="rAmount"></td>
+                  </tr>
+                  <tr>
+                    <td>Reference entered</td>
+                    <td id="rTxn"></td>
+                  </tr>
+                </table>
+                <p class="muted-note">
+                  This is a preview only, not proof of payment. Official
+                  receipts must be generated by the institute server after
+                  verifying the gateway transaction.
+                </p>
+                <div class="receipt-actions">
+                  <button class="btn" id="downloadReceipt" type="button">
+                    Download receipt ↓
+                  </button>
+                  <button
+                    class="btn outline"
+                    type="button"
+                    onclick="window.print()"
+                  >
+                    Print / Save as PDF
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="soft" id="admission">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Admission portal</span>
+            <h2>Take the first step towards your goals.</h2>
+            <p>
+              Submit an enquiry and our team can contact you with admission
+              details.
+            </p>
+          </div>
+          <div class="portal-grid">
+            <div class="panel">
+              <h3>Admission enquiry</h3>
+              <p>Fill in your details to express interest in a course.</p>
+              <form id="admissionForm">
+                <div class="form-row">
+                  <div>
+                    <label for="studentName">Full name *</label
+                    ><input
+                      id="studentName"
+                      required
+                      placeholder="Your full name"
+                    />
+                  </div>
+                  <div>
+                    <label for="phone">Mobile number *</label
+                    ><input
+                      id="phone"
+                      required
+                      inputmode="tel"
+                      pattern="[0-9+() -]{8,16}"
+                      placeholder="Your phone number"
+                    />
+                  </div>
+                </div>
+                <label for="email">Email address</label
+                ><input id="email" type="email" placeholder="you@example.com" />
+                <label for="course">Select course *</label
+                ><select id="course" required>
+                  <option value="">Choose a course</option>
+                  <option>Diploma in Information Technology</option>
+                  <option>Diploma in Web Development</option>
+                  <option>Diploma in Cybersecurity</option>
+                  <option>MERN Stack Development</option>
+                  <option>Certificate in Information Technology</option>
+                </select>
+                <label for="message">Message (optional)</label
+                ><textarea
+                  id="message"
+                  rows="3"
+                  placeholder="Tell us what you'd like to know"
+                ></textarea>
+                <button
+                  class="btn"
+                  type="submit"
+                  style="width: 100%; margin-top: 17px"
+                >
+                  Send enquiry to institute ↗
+                </button>
+                <div class="form-note">
+                  This opens your email application with the admission details
+                  addressed to ccit.office26@gmail.com. Press Send in your email
+                  application to submit the enquiry.
+                </div>
+                <div class="result" id="admissionResult" role="status"></div>
+              </form>
+            </div>
+            <div class="panel" id="verify">
+              <h3>Verify a certificate</h3>
+              <p>
+                Enter the certificate details to check a record in the
+                institute's verification system.
+              </p>
+              <form id="verifyForm">
+                <label for="certNo">Certificate / Registration number</label
+                ><input id="certNo" required placeholder="e.g. CCIT-2026-001" />
+                <label for="holderName">Student name (optional)</label
+                ><input
+                  id="holderName"
+                  placeholder="Name printed on certificate"
+                />
+                <button
+                  class="btn"
+                  type="submit"
+                  style="width: 100%; margin-top: 17px"
+                >
+                  Verify certificate →
+                </button>
+                <div class="form-note">
+                  Verification is not connected to an official certificate
+                  database yet. No certificate is validated by this demo.
+                </div>
+                <div class="result" id="verifyResult" role="status"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Contact us</span>
+            <h2>Let's start a conversation.</h2>
+            <p>
+              Have a question about courses or admissions? Get in touch with the
+              institute.
+            </p>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-info">
+              <h3>We'd love to hear from you.</h3>
+              <p>
+                Reach out for course details, admission guidance and other
+                enquiries.
+              </p>
+              <div class="contact-item">
+                <small>Call us</small><a href="tel:9641392574">9641392574</a>
+              </div>
+              <div class="contact-item">
+                <small>Email</small
+                ><a href="mailto:ccit.office26@gmail.com"
+                  >ccit.office26@gmail.com</a
+                >
+              </div>
+              <div class="contact-item">
+                <small>Institute</small>Code Cube Institute of Technology
+                Foundation
+              </div>
+              <!-- <p class="disclaimer">
+                Add the institute's complete postal address, office hours and
+                map location before publishing.
+              </p> -->
+            </div>
+            <div class="contact-form">
+              <h3 style="margin-top: 0; color: var(--navy)">Send an enquiry</h3>
+              <form id="contactForm">
+                <div class="form-row">
+                  <div>
+                    <label for="contactName">Your name *</label
+                    ><input id="contactName" required placeholder="Name" />
+                  </div>
+                  <div>
+                    <label for="contactPhone">Phone *</label
+                    ><input
+                      id="contactPhone"
+                      required
+                      placeholder="Phone number"
+                    />
+                  </div>
+                </div>
+                <label for="contactEmail">Email</label
+                ><input
+                  id="contactEmail"
+                  type="email"
+                  placeholder="Email address"
+                />
+                <label for="contactMessage">How can we help? *</label
+                ><textarea
+                  id="contactMessage"
+                  rows="4"
+                  required
+                  placeholder="Write your message"
+                ></textarea>
+                <button class="btn" type="submit" style="margin-top: 17px">
+                  Send enquiry to institute ↗
+                </button>
+                <div class="form-note">
+                  Opens your email application with the message addressed to
+                  ccit.office26@gmail.com. Press Send to submit it.
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-main">
+      <div class="container">
+        <div class="footer-wordmark"><span>CODE CUBE</span></div>
+        <div class="footer-subtitle">Institute of Technology Foundation</div>
+        <div class="footer-links">
+          <a href="#home">Home</a><a href="#about">About</a
+          ><a href="#courses">Courses</a> <a href="#gallery">Gallery</a
+          ><a href="#admission">Admissions</a><a href="#contact">Contact</a>
+        </div>
+        <div class="footer-bottom">
+          <span>Learn • Create • Innovate</span>
+          <span>© <span id="year"></span> Code Cube. All rights reserved.</span>
+          <a href="#home">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document
+        .getElementById("admissionForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("studentName").value.trim();
+          const phone = document.getElementById("phone").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const course = document.getElementById("course").value;
+          const message = document.getElementById("message").value.trim();
+          const subject = encodeURIComponent("Admission enquiry - " + name);
+          const body = encodeURIComponent(
+            "Admission Enquiry\\n\\nStudent name: " +
+              name +
+              "\\nPhone: " +
+              phone +
+              "\\nEmail: " +
+              (email || "Not provided") +
+              "\\nCourse: " +
+              course +
+              "\\n\\nMessage: " +
+              (message || "—"),
+          );
+          const box = document.getElementById("admissionResult");
+          box.className = "result info";
+          box.textContent =
+            "Opening your email application with the admission enquiry addressed to ccit.office26@gmail.com. Please press Send in your email application to submit it.";
+          window.location.href =
+            "mailto:ccit.office26@gmail.com?subject=" +
+            subject +
+            "&body=" +
+            body;
+        });
+      document
+        .getElementById("verifyForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const box = document.getElementById("verifyResult");
+          box.className = "result info";
+          box.textContent =
+            "Verification service is not connected. Please contact the institute directly with your certificate number. Do not treat this message as confirmation of certificate validity.";
+        });
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("contactName").value.trim();
+          const phone = document.getElementById("contactPhone").value.trim();
+          const email = document.getElementById("contactEmail").value.trim();
+          const message = document
+            .getElementById("contactMessage")
+            .value.trim();
+          const subject = encodeURIComponent("Website enquiry from " + name);
+          const body = encodeURIComponent(
+            "Name: " +
+              name +
+              "\\nPhone: " +
+              phone +
+              "\\nEmail: " +
+              email +
+              "\\n\\nMessage:\\n" +
+              message,
+          );
+          window.location.href =
+            "mailto:ccit.office26@gmail.com?subject=" +
+            subject +
+            "&body=" +
+            body;
+        });
+
+      // Local gallery uploads: browser-local only; connect cloud storage for public publishing.
+      const galleryInput = document.getElementById("galleryUpload");
+      galleryInput.addEventListener("change", function () {
+        const grid = document.getElementById("galleryGrid");
+        [...this.files].forEach((file) => {
+          if (!file.type.startsWith("image/")) return;
+          const reader = new FileReader();
+          reader.onload = function () {
+            const card = document.createElement("div");
+            card.className = "gallery-item";
+            const img = document.createElement("img");
+            img.src = reader.result;
+            img.alt = "Institute gallery upload";
+            const caption = document.createElement("div");
+            caption.className = "gallery-caption";
+            caption.textContent = file.name;
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.textContent = "Remove";
+            remove.addEventListener("click", () => card.remove());
+            card.append(remove, img, caption);
+            grid.prepend(card);
+          };
+          reader.readAsDataURL(file);
+        });
+        this.value = "";
+      });
+
+      document
+        .getElementById("feeForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const notice = document.getElementById("feeNotice");
+          notice.className = "result info";
+          notice.textContent =
+            "Payment is not enabled on this demo website. Connect a gateway such as Razorpay or Cashfree with server-side order creation and payment verification before accepting fees.";
+        });
+
+      document
+        .getElementById("makeReceipt")
+        .addEventListener("click", function () {
+          const fields = [
+            ["receiptStudent", "rStudent"],
+            ["receiptReg", "rReg"],
+            ["receiptCourse", "rCourse"],
+            ["receiptAmount", "rAmount"],
+            ["receiptTxn", "rTxn"],
+          ];
+          if (
+            !document.getElementById("receiptStudent").value.trim() ||
+            !document.getElementById("receiptReg").value.trim() ||
+            !document.getElementById("receiptAmount").value.trim()
+          ) {
+            alert(
+              "Please enter student name, registration number and amount for the preview.",
+            );
+            return;
+          }
+          fields.forEach(
+            ([from, to]) =>
+              (document.getElementById(to).textContent =
+                document.getElementById(from).value.trim() || "—"),
+          );
+          document.getElementById("rAmount").textContent =
+            "₹" +
+            Number(
+              document.getElementById("receiptAmount").value,
+            ).toLocaleString("en-IN");
+          document.getElementById("rDate").textContent =
+            new Date().toLocaleDateString("en-IN");
+          document.getElementById("receipt").classList.add("show");
+        });
+
+      document
+        .getElementById("downloadReceipt")
+        .addEventListener("click", function () {
+          const receipt = document.getElementById("receipt");
+          if (!receipt.classList.contains("show")) {
+            alert("Please create the receipt preview first.");
+            return;
+          }
+          const safe = (value) =>
+            String(value || "—").replace(
+              /[&<>"']/g,
+              (ch) =>
+                ({
+                  "&": "&amp;",
+                  "<": "&lt;",
+                  ">": "&gt;",
+                  '"': "&quot;",
+                  "'": "&#39;",
+                })[ch],
+            );
+          const rows = [
+            ["Receipt date", document.getElementById("rDate").textContent],
+            ["Student", document.getElementById("rStudent").textContent],
+            ["Registration No.", document.getElementById("rReg").textContent],
+            ["Course", document.getElementById("rCourse").textContent],
+            ["Amount entered", document.getElementById("rAmount").textContent],
+            ["Reference entered", document.getElementById("rTxn").textContent],
+          ];
+          const tableRows = rows
+            .map(
+              ([label, value]) =>
+                "<tr><th>" +
+                safe(label) +
+                "</th><td>" +
+                safe(value) +
+                "</td></tr>",
+            )
+            .join("");
+          const documentHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code Cube Fee Receipt Preview</title>
+      <style>body{font-family:Arial,sans-serif;color:#17213c;margin:36px auto;max-width:720px;padding:24px}header{text-align:center;border-bottom:2px solid #243f91;padding-bottom:18px}h1{margin:0;color:#243f91;font-size:25px}header p{margin:7px 0;color:#59657d}h2{text-align:center;font-size:17px;margin:26px 0 18px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:13px;border-bottom:1px solid #dce2ef}th{width:40%;color:#4d5b77}td{font-weight:700}.notice{margin-top:24px;padding:14px;background:#fff7e6;border:1px solid #efd49a;border-radius:8px;font-size:13px;line-height:1.5}.actions{text-align:center;margin-top:22px}button{padding:11px 18px;border:0;border-radius:7px;background:#254fc1;color:white;font-weight:bold;cursor:pointer}@media print{.actions{display:none}body{margin:0;padding:10px}}</style></head>
+      <body><header><h1>CODE CUBE</h1><p>Institute of Technology Foundation</p><p>9641392574 · ccit.office26@gmail.com</p></header>
+      <h2>FEE RECEIPT — UNVERIFIED PREVIEW</h2><table>${tableRows}</table>
+      <div class="notice">This is a user-generated preview only, not proof of payment. Official receipts must be issued by the institute after the payment gateway transaction is verified.</div>
+      <div class="actions"><button onclick="window.print()">Print / Save as PDF</button></div></body></html>`;
+          const blob = new Blob([documentHtml], {
+            type: "text/html;charset=utf-8",
+          });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "Code-Cube-Fee-Receipt-Preview.html";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+      // Reveal content gently as visitors scroll through the page.
+      const revealTargets = document.querySelectorAll(
+        "section .about-art, section .about-copy, .course, .course-detail, .feature, .review, .panel, .fee-card, .gallery-item, .contact-info, .contact-form",
+      );
+      revealTargets.forEach((el) => el.classList.add("reveal"));
+      if (
+        "IntersectionObserver" in window &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -35px 0px" },
+        );
+        revealTargets.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealTargets.forEach((el) => el.classList.add("visible"));
+      }
+    </script>
+  </body>
+</html>
